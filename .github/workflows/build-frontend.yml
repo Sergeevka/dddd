@@ -1,1 +1,46 @@
 
+name: Build Helper Player Frontend
+
+'on':
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Frontend/**'
+      - '.github/workflows/build-frontend.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: Frontend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.3.4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: Frontend/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build frontend
+        run: pnpm build
+
+      - name: Upload frontend
+        uses: actions/upload-artifact@v4
+        with:
+          name: helper-player-frontend
+          path: Frontend/out/
+          if-no-files-found: error
