@@ -1,3 +1,4 @@
+
 'use client'
 
 import { cn } from '@/lib/utils'
@@ -5,6 +6,7 @@ import { themes } from '@/lib/settings'
 import { Footer } from './footer'
 import { LauncherProvider, useLauncher } from './launcher-context'
 import { AccountPage } from './pages/account-page'
+import { BinderPage } from './pages/binder-page'
 import { GamesPage } from './pages/games-page'
 import { HomePage } from './pages/home-page'
 import { LibraryPage } from './pages/library-page'
@@ -41,15 +43,18 @@ function LauncherWindow() {
         }
       >
         <TopNavigation />
+
         <main key={page} className="page-in flex min-h-0 flex-1 flex-col">
-          {page === 'home' ? <HomePage /> : null}
-          {page === 'library' ? <LibraryPage /> : null}
-          {page === 'games' ? <GamesPage /> : null}
-          {page === 'tools' ? <ToolsPage /> : null}
-          {page === 'notifications' ? <NotificationsPage /> : null}
-          {page === 'account' ? <AccountPage /> : null}
-          {page === 'settings' ? <SettingsPage /> : null}
+          {page === 'home' && <HomePage />}
+          {page === 'library' && <LibraryPage />}
+          {page === 'games' && <GamesPage />}
+          {page === 'binder' && <BinderPage />}
+          {page === 'tools' && <ToolsPage />}
+          {page === 'notifications' && <NotificationsPage />}
+          {page === 'account' && <AccountPage />}
+          {page === 'settings' && <SettingsPage />}
         </main>
+
         <Footer />
       </div>
     </div>
