@@ -1,7 +1,8 @@
+
 'use client'
 
 import Image from 'next/image'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, LockKeyhole, Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { CarouselItem } from '@/lib/data'
 
@@ -14,7 +15,6 @@ export function GameCard({
 }: {
   item: CarouselItem
   active: boolean
-  /** 0 = center, 1 = neighbours, 2 = far cards */
   depth: number
   onSelect: () => void
   onDetails: () => void
@@ -32,10 +32,12 @@ export function GameCard({
         )}
         priority={depth === 0}
       />
+
       <div
         aria-hidden
         className="absolute inset-0 bg-gradient-to-t from-surface-3 via-surface-3/40 to-transparent"
       />
+
       <div
         aria-hidden
         className={cn(
@@ -46,38 +48,64 @@ export function GameCard({
         )}
       />
 
-      {active ? (
-        <div className="absolute inset-0 flex flex-col bg-surface-3/88 p-6 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-          <p className="font-display text-xs font-bold tracking-[0.2em] text-muted-foreground">{item.category}</p>
-          <p className="font-display text-2xl font-extrabold text-foreground">{item.title}</p>
-          <ul className="mt-5 flex flex-col gap-2.5">
-            {item.features.map((feature) => (
-              <li key={feature} className="flex items-center gap-3 text-sm text-foreground/90">
-                <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-primary" />
-                <span className="truncate">{feature}</span>
-              </li>
+      {active && (
+        <div className="absolute inset-0 flex flex-col bg-surface-3/95 p-6 opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <div>
+            <p className="font-display text-xs font-bold tracking-[0.2em] text-primary">
+              {item.category}
+            </p>
+
+            <h3 className="mt-2 font-display text-3xl font-black text-foreground">
+              {item.title}
+            </h3>
+
+            <p className="mt-3 text-sm leading-relaxed text-foreground/75">
+              {item.summary}
+            </p>
+          </div>
+
+          <div className="mt-5 flex flex-col gap-2">
+            {item.features.slice(0, 4).map((feature) => (
+              <div
+                key={feature}
+                className="flex items-center gap-2 text-sm text-foreground/85"
+              >
+                <Check className="size-4 shrink-0 text-primary" />
+                <span>{feature}</span>
+              </div>
             ))}
-          </ul>
-          <button
-            type="button"
-            onClick={onDetails}
-            className="mt-auto inline-flex w-fit items-center gap-1 font-display text-xs font-bold tracking-[0.18em] text-primary hover:brightness-125"
-          >
-            ПОДРОБНЕЕ
-            <ChevronRight className="size-4" />
-          </button>
+          </div>
+
+          <div className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-4">
+            <div className="flex flex-col gap-1">
+              <span className="font-display text-xl font-black text-foreground">
+                {item.price}
+              </span>
+              {item.trial && (
+                <span className="text-xs text-success">
+                  {item.trial}
+                </span>
+              )}
+            </div>
+
+            <span className="flex items-center gap-1 font-display text-xs font-bold tracking-wider text-primary">
+              ПОДРОБНЕЕ
+              <ChevronRight className="size-4" />
+            </span>
+          </div>
         </div>
-      ) : null}
+      )}
 
       <div
         className={cn(
           'absolute inset-x-0 bottom-0 flex flex-col p-6 transition-opacity duration-300',
-          active && 'group-hover:opacity-0 group-focus-within:opacity-0',
+          active && 'group-hover:opacity-0 group-focus-visible:opacity-0',
         )}
       >
         <span className="font-display text-xs font-bold tracking-[0.22em] text-muted-foreground">
           {item.category}
         </span>
+
         <span
           className={cn(
             'font-display font-black leading-tight tracking-tight text-foreground',
@@ -85,6 +113,20 @@ export function GameCard({
           )}
         >
           {item.title}
+        </span>
+
+        <span className="mt-2 flex items-center gap-2 text-sm font-semibold text-foreground/80">
+          {item.requiresPurchase ? (
+            <>
+              <LockKeyhole className="size-3.5" />
+              {item.price}
+            </>
+          ) : (
+            <>
+              <Check className="size-3.5 text-success" />
+              БЕСПЛАТНО
+            </>
+          )}
         </span>
       </div>
     </>
@@ -99,14 +141,25 @@ export function GameCard({
 
   if (active) {
     return (
-      <article aria-label={`${item.title} — выбрано`} className={frame} tabIndex={0}>
+      <button
+        type="button"
+        onClick={onDetails}
+        aria-label={`Открыть ${item.title}`}
+        className={frame}
+      >
         {content}
-      </article>
+      </button>
     )
   }
 
   return (
-    <button type="button" onClick={onSelect} aria-label={`Выбрать ${item.title}`} className={frame} tabIndex={depth > 1 ? -1 : 0}>
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-label={`Выбрать ${item.title}`}
+      className={frame}
+      tabIndex={depth > 1 ? -1 : 0}
+    >
       {content}
     </button>
   )
