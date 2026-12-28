@@ -1,11 +1,13 @@
+
 'use client'
 
 import Image from 'next/image'
-import { Copy, Headphones, Minus, Settings, X } from 'lucide-react'
+import { Headphones, Minus, Settings, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Page } from '@/lib/data'
 import { account } from '@/lib/data'
 import { navLabels } from '@/lib/settings'
+import { sendToHost } from '@/lib/bridge'
 import { useLauncher } from './launcher-context'
 
 const navOrder: Exclude<Page, 'settings'>[] = [
@@ -22,7 +24,18 @@ export function TopNavigation() {
   const labels = navLabels[settings.language]
 
   return (
-    <header className="app-drag relative z-20 flex h-16 shrink-0 items-center gap-8 border-b border-primary/15 px-8">
+    <header
+      className="app-drag relative z-20 flex h-16 shrink-0 cursor-move items-center gap-8 border-b border-primary/15 px-8"
+      onMouseDown={(event) => {
+        if (event.button !== 0) return
+
+        const target = event.target as HTMLElement
+
+        if (target.closest('.app-no-drag')) return
+
+        sendToHost('window:drag')
+      }}
+    >
       <button
         type="button"
         onClick={() => navigate('home')}
@@ -35,6 +48,7 @@ export function TopNavigation() {
       <nav aria-label="Основная навигация" className="app-no-drag flex items-center gap-7">
         {navOrder.map((key) => {
           const active = page === key || (key === 'account' && page === 'settings')
+
           return (
             <button
               key={key}
@@ -54,6 +68,7 @@ export function TopNavigation() {
                 )}
               />
               {labels[key]}
+
               {key === 'notifications' && unreadCount > 0 ? (
                 <span className="flex size-5 items-center justify-center rounded-full bg-primary/20 text-[10px] text-primary">
                   {unreadCount}
@@ -84,6 +99,7 @@ export function TopNavigation() {
           >
             <Image src={account.avatar} alt="" width={32} height={32} className="size-8 object-cover" />
           </button>
+
           <button
             type="button"
             onClick={() => navigate('settings')}
@@ -104,9 +120,7 @@ export function TopNavigation() {
           <WindowButton label="Свернуть" onClick={() => command('window:minimize', 'Свернуть окно')}>
             <Minus className="size-4" />
           </WindowButton>
-          <WindowButton label="Развернуть" onClick={() => command('window:maximize', 'Развернуть окно')}>
-            <Copy className="size-3.5 -scale-x-100" />
-          </WindowButton>
+
           <WindowButton
             label="Закрыть"
             danger
@@ -138,7 +152,9 @@ function WindowButton({
       onClick={onClick}
       className={cn(
         'flex h-9 w-11 items-center justify-center rounded-lg text-muted-foreground transition-colors',
-        danger ? 'hover:bg-destructive/80 hover:text-foreground' : 'hover:bg-surface-2 hover:text-foreground',
+        danger
+          ? 'hover:bg-destructive/80 hover:text-foreground'
+          : 'hover:bg-surface-2 hover:text-foreground',
       )}
     >
       {children}
