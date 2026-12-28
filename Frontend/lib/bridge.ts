@@ -7,6 +7,7 @@
 export type HostMessageType =
   | 'window:minimize'
   | 'window:maximize'
+  | 'window:drag'
   | 'window:close'
   | 'support:open'
   | 'game:launch'
