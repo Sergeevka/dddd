@@ -1,6 +1,7 @@
+
 /*
-  All launcher content lives here. Replace artwork by changing `image`
-  paths (files in /public/games) — components never hardcode images.
+  Основные данные Helper Player.
+  Изображения находятся в папке public/games.
 */
 
 export type Page =
@@ -8,10 +9,11 @@ export type Page =
   | 'library'
   | 'games'
   | 'tools'
+  | 'binder'
   | 'notifications'
   | 'account'
   | 'settings'
-
+  
 export type StatusTone = 'success' | 'accent' | 'muted'
 
 export interface CarouselItem {
@@ -19,8 +21,15 @@ export interface CarouselItem {
   title: string
   category: string
   description: string
+  summary: string
   image: string
-  status: { label: string; tone: StatusTone }
+  price: string
+  trial: string
+  requiresPurchase: boolean
+  status: {
+    label: string
+    tone: StatusTone
+  }
   action:
     | { label: string; kind: 'launch' }
     | { label: string; kind: 'navigate'; target: Page }
@@ -29,79 +38,107 @@ export interface CarouselItem {
 
 export const carouselItems: CarouselItem[] = [
   {
-    id: 'radmir',
-    title: 'RADMIR RP',
-    category: 'ROLEPLAY / CRMP',
-    description: 'Игровой проект RADMIR RP.',
+    id: 'gos',
+    title: 'GOS',
+    category: 'GAME BUILD',
+    description: 'Игровая сборка GOS.',
+    summary:
+      'Игровая сборка с дополнительными возможностями и инструментами для комфортной игры.',
     image: '/games/radmir.png',
-    status: { label: 'ГОТОВ К ЗАПУСКУ', tone: 'success' },
-    action: { label: 'ИГРАТЬ', kind: 'launch' },
+    price: '259 ₽',
+    trial: '24 часа бесплатно',
+    requiresPurchase: true,
+    status: {
+      label: 'ТРЕБУЕТ ДОСТУПА',
+      tone: 'accent',
+    },
+    action: {
+      label: 'ОТКРЫТЬ',
+      kind: 'navigate',
+      target: 'games',
+    },
     features: [
-      'Быстрый запуск клиента',
-      'Проверка целостности файлов',
-      'Выбор сервера и профиля',
-      'Оверлей HELPER в игре',
-      'Автообновление сборки',
+      'Дополнительные игровые функции',
+      'Удобное управление сборкой',
+      'Настройки и инструменты',
     ],
   },
   {
-    id: 'hassle',
-    title: 'HASSLE',
-    category: 'OPEN WORLD',
-    description: 'Игровой проект HASSLE на Unreal Engine 5.',
+    id: 'hud',
+    title: 'HUD',
+    category: 'GAME BUILD',
+    description: 'Игровая сборка HUD.',
+    summary:
+      'Набор игровых улучшений и инструментов интерфейса, собранных в одном месте.',
     image: '/games/hassle.png',
-    status: { label: 'НЕ ПРОВЕРЕН', tone: 'muted' },
-    action: { label: 'ОТКРЫТЬ', kind: 'navigate', target: 'games' },
+    price: '99 ₽',
+    trial: '24 часа бесплатно',
+    requiresPurchase: true,
+    status: {
+      label: 'ТРЕБУЕТ ДОСТУПА',
+      tone: 'accent',
+    },
+    action: {
+      label: 'ОТКРЫТЬ',
+      kind: 'navigate',
+      target: 'games',
+    },
     features: [
-      'Открытый мир на Unreal Engine 5',
-      'Профили графики',
-      'Проверка системных требований',
-      'Управление модификациями',
+      'Настройка игрового интерфейса',
+      'Полезные игровые функции',
+      'Управление параметрами сборки',
     ],
   },
   {
     id: 'binder',
     title: 'BINDER',
-    category: 'TOOLS',
-    description: 'Инструменты и дополнительные возможности.',
+    category: 'FREE TOOL',
+    description: 'Создавай собственные бинды.',
+    summary:
+      'Создавай команды, назначай их на отдельные клавиши или сочетания клавиш и используй прямо во время игры.',
     image: '/games/binder.png',
-    status: { label: 'СКОРО', tone: 'accent' },
-    action: { label: 'ОТКРЫТЬ', kind: 'navigate', target: 'tools' },
+    price: 'БЕСПЛАТНО',
+    trial: '',
+    requiresPurchase: false,
+    status: {
+      label: 'БЕСПЛАТНО',
+      tone: 'success',
+    },
+    action: {
+      label: 'ОТКРЫТЬ БИНДЕР',
+      kind: 'navigate',
+      target: 'library',
+    },
     features: [
-      'Бинды на клавиши и сочетания',
-      'Автозамена текста в чате',
-      'Профили для разных серверов',
-      'Импорт и экспорт настроек',
+      'Создание собственных биндов',
+      'Назначение клавиш и сочетаний',
+      'До 10 биндов бесплатно',
     ],
   },
   {
-    id: 'game-tools',
-    title: 'GAME TOOLS',
-    category: 'UTILITIES',
-    description: 'Оверлей, счётчик кадров, прицел и запись экрана в одном месте.',
+    id: 'ai-helper',
+    title: 'AI HELPER',
+    category: 'AI ASSISTANT',
+    description: 'ИИ-помощник для игровых задач.',
+    summary:
+      'Умный помощник для ответов на вопросы, игровых подсказок и повседневных задач.',
     image: '/games/tools.png',
-    status: { label: 'ДОСТУПНО', tone: 'success' },
-    action: { label: 'ОТКРЫТЬ', kind: 'navigate', target: 'tools' },
+    price: '250 ₽ / месяц',
+    trial: '24 часа бесплатно',
+    requiresPurchase: true,
+    status: {
+      label: 'ТРЕБУЕТ ДОСТУПА',
+      tone: 'accent',
+    },
+    action: {
+      label: 'ОТКРЫТЬ',
+      kind: 'navigate',
+      target: 'tools',
+    },
     features: [
-      'Счётчик FPS и нагрузки',
-      'Кастомный прицел',
-      'Запись видео и скриншоты',
-      'Горячие клавиши оверлея',
-    ],
-  },
-  {
-    id: 'settings',
-    title: 'SETTINGS',
-    category: 'HELPER PLAYER',
-    description: 'Тема оформления, язык, масштаб и поведение лаунчера.',
-    image: '/games/settings.png',
-    status: { label: 'НАСТРОЙКИ', tone: 'muted' },
-    action: { label: 'ОТКРЫТЬ', kind: 'navigate', target: 'settings' },
-    features: [
-      'Цветовые темы',
-      'Язык интерфейса',
-      'Масштаб лаунчера',
-      'Автозапуск с Windows',
+      'Ответы на игровые вопросы',
+      'Полезные подсказки',
+      'ИИ-чат внутри Helper Player',
     ],
   },
 ]
@@ -123,44 +160,45 @@ export interface LibraryGame {
 export const libraryGames: LibraryGame[] = [
   {
     id: 'radmir',
-    title: 'RADMIR RP',
-    category: 'ROLEPLAY / CRMP',
+    title: 'GOS',
+    category: 'GAME BUILD',
     image: '/games/radmir.png',
-    engine: 'RenderWare / CRMP',
-    version: '6.4.2',
-    size: '4,8 ГБ',
-    installed: true,
+    engine: 'HELPER Core',
+    version: '1.0.0',
+    size: '—',
+    installed: false,
     updateAvailable: false,
-    lastPlayed: 'Сегодня, 12:40',
+    lastPlayed: null,
     description:
-      'Ролевой проект в провинциальной России: работа, бизнес, фракции и живое сообщество игроков.',
+      'Игровая сборка GOS с дополнительными функциями и инструментами.',
   },
   {
     id: 'hassle',
-    title: 'HASSLE',
-    category: 'OPEN WORLD',
+    title: 'HUD',
+    category: 'GAME BUILD',
     image: '/games/hassle.png',
-    engine: 'Unreal Engine 5',
-    version: '0.9.1',
-    size: '38,2 ГБ',
-    installed: true,
-    updateAvailable: true,
-    lastPlayed: '24 декабря',
+    engine: 'HELPER Core',
+    version: '1.0.0',
+    size: '—',
+    installed: false,
+    updateAvailable: false,
+    lastPlayed: null,
     description:
-      'Открытый мир нового поколения на Unreal Engine 5 с детализированным городом и динамической погодой.',
+      'Игровая сборка HUD с дополнительными возможностями интерфейса.',
   },
   {
     id: 'binder',
     title: 'BINDER',
-    category: 'TOOLS',
+    category: 'FREE TOOL',
     image: '/games/binder.png',
     engine: 'HELPER Core',
     version: '1.0.0',
-    size: '120 МБ',
-    installed: false,
+    size: '—',
+    installed: true,
     updateAvailable: false,
     lastPlayed: null,
-    description: 'Бинды, автозамена и игровые профили для RP-серверов. Модуль готовится к выходу.',
+    description:
+      'Бесплатный инструмент для создания биндов и назначения клавиш.',
   },
 ]
 
@@ -173,56 +211,7 @@ export interface Tool {
   enabledByDefault: boolean
 }
 
-export const tools: Tool[] = [
-  {
-    id: 'fps',
-    name: 'Счётчик кадров',
-    description: 'FPS, загрузка ГП и ЦП, задержка — поверх игры.',
-    hotkey: 'Alt + F',
-    icon: 'gauge',
-    enabledByDefault: true,
-  },
-  {
-    id: 'crosshair',
-    name: 'Прицел',
-    description: 'Собственный прицел с настройкой формы и цвета.',
-    hotkey: 'Alt + C',
-    icon: 'crosshair',
-    enabledByDefault: false,
-  },
-  {
-    id: 'capture',
-    name: 'Запись и скриншоты',
-    description: 'Запись последних 2 минут игры и мгновенные скриншоты.',
-    hotkey: 'Alt + F10',
-    icon: 'camera',
-    enabledByDefault: true,
-  },
-  {
-    id: 'binder',
-    name: 'Биндер',
-    description: 'До 10 биндов на клавиши, сочетания и автозамену.',
-    hotkey: 'Alt + B',
-    icon: 'keyboard',
-    enabledByDefault: false,
-  },
-  {
-    id: 'voice',
-    name: 'Голосовая активация',
-    description: 'Push-to-talk поверх игры с индикатором микрофона.',
-    hotkey: 'Caps Lock',
-    icon: 'mic',
-    enabledByDefault: false,
-  },
-  {
-    id: 'chat',
-    name: 'Блокнот и шаблоны',
-    description: 'Быстрые заметки и шаблоны сообщений для чата.',
-    hotkey: 'Alt + N',
-    icon: 'message',
-    enabledByDefault: true,
-  },
-]
+export const tools: Tool[] = []
 
 export interface Notification {
   id: string
@@ -232,60 +221,38 @@ export interface Notification {
   unread: boolean
 }
 
-export const initialNotifications: Notification[] = [
-  {
-    id: 'n1',
-    title: 'Обновление HASSLE 0.9.1',
-    text: 'Доступна новая сборка: исправления освещения и оптимизация загрузки города.',
-    time: '10 минут назад',
-    unread: true,
-  },
-  {
-    id: 'n2',
-    title: 'BINDER скоро',
-    text: 'Модуль биндов выходит в ближайшем обновлении HELPER PLAYER.',
-    time: '2 часа назад',
-    unread: true,
-  },
-  {
-    id: 'n3',
-    title: 'Вход в аккаунт',
-    text: 'Выполнен вход с нового устройства. Если это были не вы — смените пароль.',
-    time: 'Вчера, 21:14',
-    unread: true,
-  },
-  {
-    id: 'n4',
-    title: 'RADMIR RP проверен',
-    text: 'Целостность файлов подтверждена, игра готова к запуску.',
-    time: '24 декабря',
-    unread: false,
-  },
-  {
-    id: 'n5',
-    title: 'Добро пожаловать',
-    text: 'Спасибо, что установили HELPER PLAYER. Настройте тему в разделе настроек.',
-    time: '20 декабря',
-    unread: false,
-  },
-]
+export const initialNotifications: Notification[] = []
 
 export const account = {
-  name: 'Иван Сергеевка',
-  provider: 'ВКонтакте',
+  name: 'Пользователь',
+  provider: 'Не подключено',
   avatar: '/avatar.png',
-  helperId: '3784 8556',
+  helperId: '—',
   links: [
-    { id: 'vk', name: 'ВКОНТАКТЕ', value: 'vk.com/id535903282', linked: true },
-    { id: 'telegram', name: 'TELEGRAM', value: null, linked: false },
-    { id: 'discord', name: 'DISCORD', value: null, linked: false },
+    {
+      id: 'vk',
+      name: 'ВКОНТАКТЕ',
+      value: null as string | null,
+      linked: false,
+    },
+    {
+      id: 'telegram',
+      name: 'TELEGRAM',
+      value: null as string | null,
+      linked: false,
+    },
+    {
+      id: 'discord',
+      name: 'DISCORD',
+      value: null as string | null,
+      linked: false,
+    },
   ],
-  activity: [
-    { game: 'RADMIR RP', date: 'Сегодня, 12:40', duration: '1 ч 25 мин' },
-    { game: 'HASSLE', date: '24 декабря, 19:02', duration: '3 ч 10 мин' },
-    { game: 'RADMIR RP', date: '23 декабря, 22:15', duration: '48 мин' },
-    { game: 'RADMIR RP', date: '21 декабря, 18:30', duration: '2 ч 05 мин' },
-  ],
+  activity: [] as {
+    game: string
+    date: string
+    duration: string
+  }[],
 }
 
 export const APP_VERSION = 'V1.0.0'
